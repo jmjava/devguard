@@ -1276,7 +1276,7 @@ mod tests {
     fn run_tool_passes_only_the_readonly_args() {
         let dir = tempfile::tempdir().expect("tempdir");
         let log = dir.path().join("argv.txt");
-        let script = dir.path().join("ufw");
+        let script = dir.path().join(format!("ufw-{}", std::process::id()));
         let body = format!(
             "#!/bin/sh\nprintf '%s\\n' \"$1\" \"$2\" \"$#\" > '{}'\nexit 0\n",
             log.display()
